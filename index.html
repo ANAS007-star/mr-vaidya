@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MR. VAIDYA — Get Instant Pre-Report &amp; Problem Before Going to Doctor</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230d9488'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css?v=13" />
+</head>
+<body>
+  <!-- Screen-reader live announcement region -->
+  <div id="srAnnouncer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0" aria-label="MediVision 3D Home">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#mvGrad)" />
+            <path d="M16 8.5V23.5M8.5 16H23.5" stroke="#fff" stroke-width="3" stroke-linecap="round" />
+            <circle cx="16" cy="16" r="6.2" stroke="rgba(255,255,255,0.45)" stroke-width="1.3" />
+            <defs>
+              <linearGradient id="mvGrad" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0d9488" />
+                <stop offset="1" stop-color="#0284c7" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">MR. <span>VAIDYA</span></div>
+          <div class="brand-sub">Get instant pre-report and problem before going to doctor</div>
+        </div>
+      </div>
+
+      <nav class="stepper" aria-label="Diagnostic workflow">
+        <button class="step-pill active" data-step="1" id="stepPill1">
+          <span class="step-num">1</span>
+          <span class="step-label">Describe Problem</span>
+        </button>
+        <div class="step-conn" id="stepConn1"></div>
+        <button class="step-pill" data-step="2" id="stepPill2" disabled>
+          <span class="step-num">2</span>
+          <span class="step-label">Tests / Home Check</span>
+        </button>
+        <div class="step-conn" id="stepConn2"></div>
+        <button class="step-pill" data-step="3" id="stepPill3" disabled>
+          <span class="step-num">3</span>
+          <span class="step-label">AI Analysis</span>
+        </button>
+        <div class="step-conn" id="stepConn3"></div>
+        <button class="step-pill" data-step="4" id="stepPill4" disabled>
+          <span class="step-num">4</span>
+          <span class="step-label">3D Report &amp; Plan</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn-ai-key" id="btnOpenAiKey" title="Connect free Gemini AI for unlimited real-time disease analysis">✨ Live AI</button>
+        <button class="btn-voice-top" id="btnToggleVoiceTop" aria-label="Open Autonomous Voice AI Assistant for blind and hands-free use (Alt+V)" title="Voice AI Assistant (Alt+V)">
+          <span class="voice-dot" aria-hidden="true"></span>
+          <span>🎙️ Voice AI</span>
+        </button>
+        <button class="btn-ghost btn-sm" id="btnNewCase" title="Start a new assessment">New Case</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Prototype Disclaimer Banner -->
+  <div class="disclaimer-strip" role="note">
+    <span class="disclaimer-dot" aria-hidden="true"></span>
+    <strong>Prototype Disclaimer:</strong> Simulated AI pre-report demo for educational &amp; awareness purposes only — not a substitute for a licensed Indian doctor. For medical emergencies, dial <strong>108</strong> or <strong>112</strong> immediately.
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="container">
+    <!-- ==================== STEP 1: PROBLEM INTAKE ==================== -->
+    <section class="view-section active" id="view-step-1" aria-labelledby="step1Heading">
+      <div class="hero-intro">
+        <div class="eyebrow">AI-Guided Clinical Intake</div>
+        <h1 id="step1Heading">Tell us what feels wrong — mild home check or full report analysis in 3D.</h1>
+        <p>Describe your illness or physical problem in plain language (or launch our <strong>🎙️ Voice AI Assistant</strong> for hands-free guided help). Mild issues can be checked at home with <strong>no report uploads required</strong>; moderate or high-risk cases unlock test guidance and <strong>nearby top doctors</strong> using your location.</p>
+      </div>
+
+      <!-- Accessibility & Hands-Free Banner -->
+      <div class="a11y-hero-bar">
+        <div class="a11y-hero-left">
+          <span class="a11y-icon" aria-hidden="true">♿</span>
+          <div>
+            <strong>Blind / Low-Vision Hands-Free Mode Available</strong>
+            <span>Our Autonomous Voice AI reads every question aloud, listens to your answers, skips unnecessary tests if mild, finds nearby doctors, and summarizes your full plan automatically.</span>
+          </div>
+        </div>
+        <button type="button" class="btn-a11y-start" id="btnStartAutonomousHero">
+          🎙️ Start Auto Voice Guide
+        </button>
+      </div>
+
+      <div class="sample-bar">
+        <span class="sample-label">Try a quick demo case:</span>
+        <div class="sample-chips" id="sampleChips"></div>
+      </div>
+
+      <div class="intake-grid">
+        <!-- Left: Form -->
+        <div class="card intake-form-card">
+          <div class="card-header">
+            <h2>1. Your Symptoms &amp; Physical Problem</h2>
+            <span class="badge badge-teal">Step 1 of 4</span>
+          </div>
+
+          <div class="field-group">
+            <label for="problemInput">Describe your illness, pain, or physical symptoms</label>
+            <textarea
+              id="problemInput"
+              rows="4"
+              placeholder="Type ANY disease or problem in the world — e.g. dengue, PCOS, piles, red urine, snoring, vertigo, migraine, asthma, typhoid, skin rash, tooth pain, anxiety…"
+            ></textarea>
+            <div class="field-hint" id="liveMatchHint">
+              Start typing or pick a demo case above — MR. VAIDYA will detect the likely affected system in real time.
+            </div>
+            <!-- Dynamic Follow-Up Sub-Category Questions (auto-tailored to each problem!) -->
+            <div class="subcat-box" id="subcatBox" hidden>
+              <div class="subcat-prompt" id="subcatPrompt">Quick clarifying questions:</div>
+              <div class="subcat-chips" id="subcatChips"></div>
+            </div>
+          </div>
+
+          <div class="form-row-intake-meta">
+            <!-- Enhanced Visual Duration Picker -->
+            <div class="field-group" style="margin-bottom:0;">
+              <div class="label-row">
+                <label for="durationSelect">⏱️ How long have you been facing this?</label>
+                <span class="meta-chip-readout" id="durationReadout">1–3 months</span>
+              </div>
+              <div class="duration-pills" id="durationPills" role="group" aria-label="Select symptom duration">
+                <button type="button" class="dur-pill" data-dur="Less than 24 hours">Today (&lt;24h)</button>
+                <button type="button" class="dur-pill" data-dur="1-3 days">1–3 days</button>
+                <button type="button" class="dur-pill" data-dur="4-7 days">4–7 days</button>
+                <button type="button" class="dur-pill" data-dur="1-2 weeks">1–2 wks</button>
+                <button type="button" class="dur-pill" data-dur="2-4 weeks">2–4 wks</button>
+                <button type="button" class="dur-pill active" data-dur="1-3 months">1–3 mos</button>
+                <button type="button" class="dur-pill" data-dur="3-6 months">3–6 mos</button>
+                <button type="button" class="dur-pill" data-dur="Over 6 months">6+ mos</button>
+              </div>
+              <div class="dur-custom-row">
+                <select id="durationSelect" class="dur-select-compact" aria-label="Duration dropdown">
+                  <option value="Less than 24 hours">Just started (&lt;24 hours · Acute)</option>
+                  <option value="1-3 days">1–3 days (Acute)</option>
+                  <option value="4-7 days">4–7 days (Short-term)</option>
+                  <option value="1-2 weeks">1–2 weeks (Sub-acute)</option>
+                  <option value="2-4 weeks">2–4 weeks</option>
+                  <option value="1-3 months" selected>1–3 months</option>
+                  <option value="3-6 months">3–6 months (Chronic)</option>
+                  <option value="Over 6 months">Over 6 months (Long-term)</option>
+                  <option value="Over 1 year">Over 1 year (Chronic)</option>
+                </select>
+                <input type="text" id="durationCustomInput" class="dur-custom-input" placeholder="Or type exact (e.g. 5 days, 2 yrs)" aria-label="Custom duration" />
+              </div>
+            </div>
+
+            <!-- Age + Inclusive Biological Sex / Gender Symbol Cards -->
+            <div class="age-sex-grid">
+              <div class="field-group" style="margin-bottom:0;">
+                <label for="ageInput">🎂 Age</label>
+                <input type="number" id="ageInput" min="1" max="115" value="38" />
+              </div>
+              <div class="field-group" style="margin-bottom:0;">
+                <label for="sexSelect">Biological Sex / Gender</label>
+                <div class="sex-symbol-grid" id="sexSymbolGrid" role="group" aria-label="Select biological sex or gender">
+                  <button type="button" class="sex-btn" data-sex="Female" title="Female">
+                    <span class="sex-sym" aria-hidden="true">♀</span>
+                    <span>Female</span>
+                  </button>
+                  <button type="button" class="sex-btn active" data-sex="Male" title="Male">
+                    <span class="sex-sym" aria-hidden="true">♂</span>
+                    <span>Male</span>
+                  </button>
+                  <button type="button" class="sex-btn" data-sex="Transgender / Non-Binary" title="Transgender / Non-Binary">
+                    <span class="sex-sym" aria-hidden="true">⚧</span>
+                    <span>Trans / NB</span>
+                  </button>
+                  <button type="button" class="sex-btn" data-sex="Intersex" title="Intersex">
+                    <span class="sex-sym" aria-hidden="true">⚥</span>
+                    <span>Intersex</span>
+                  </button>
+                  <button type="button" class="sex-btn" data-sex="Prefer not to say" title="Prefer not to say">
+                    <span class="sex-sym" aria-hidden="true">○</span>
+                    <span>Other</span>
+                  </button>
+                </div>
+                <select id="sexSelect" hidden aria-hidden="true">
+                  <option value="Female">Female</option>
+                  <option value="Male" selected>Male</option>
+                  <option value="Transgender / Non-Binary">Transgender / Non-Binary</option>
+                  <option value="Intersex">Intersex</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Redesigned Visual Clinical Pain / Symptom Severity Meter -->
+          <div class="field-group">
+            <div class="pain-meter-card" id="painMeterCard" data-zone="mild">
+              <div class="pain-meter-top">
+                <div class="pain-meter-title">
+                  <span class="pain-face" id="painFace" aria-hidden="true">🙂</span>
+                  <div>
+                    <label for="severityRange" class="pain-label">Pain / Symptom Severity Meter</label>
+                    <span class="pain-advice" id="painAdvice">Mild at-home level — lab reports are NOT necessary unless symptoms persist.</span>
+                  </div>
+                </div>
+                <div class="pain-score-pill" id="severityReadout">
+                  <strong>3</strong><span>/10</span>
+                  <em id="severityWord">Mild</em>
+                </div>
+              </div>
+
+              <!-- 10 Interactive Color-Coded Segments -->
+              <div class="pain-segments" id="painSegments" role="group" aria-label="Select pain severity from 1 to 10">
+                <!-- Populated by JS -->
+              </div>
+
+              <!-- Hidden/synced polished accessible slider for drag/keyboard -->
+              <div class="pain-slider-wrap">
+                <input type="range" id="severityRange" min="1" max="10" value="3" class="severity-slider-styled" aria-label="Pain severity slider 1 to 10" />
+              </div>
+
+              <div class="pain-scale-legend" id="painScaleLegend">
+                <span class="leg-mild" id="leg1">1–3 Mild · Home Check</span>
+                <span class="leg-mod" id="leg2">4–6 Moderate · Monitor</span>
+                <span class="leg-sig" id="leg3">7–8 High · Tests Advised</span>
+                <span class="leg-sev" id="leg4">9–10 Severe · Urgent Care</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Allergies, Diet Preference & Existing Condition Restrictions -->
+          <div class="safety-profile-card" id="safetyProfileCard">
+            <div class="safety-head">
+              <strong>🛡️ Allergies, Diet &amp; Health Restrictions <span class="opt-tag">(Optional)</span></strong>
+              <span class="safety-sub" id="ageAutoTag">Age-based restrictions auto-apply from your age above</span>
+            </div>
+
+            <div class="safety-row">
+              <span class="safety-label">Known Food / Medicine Allergies:</span>
+              <div class="safety-chips" id="allergyChips">
+                <button type="button" class="safe-chip" data-allergy="Peanuts / Nuts">Peanuts / Nuts</button>
+                <button type="button" class="safe-chip" data-allergy="Dairy / Lactose">Dairy / Lactose</button>
+                <button type="button" class="safe-chip" data-allergy="Gluten / Wheat">Gluten / Wheat</button>
+                <button type="button" class="safe-chip" data-allergy="Seafood / Fish">Seafood / Fish</button>
+                <button type="button" class="safe-chip" data-allergy="Eggs">Eggs</button>
+                <button type="button" class="safe-chip" data-allergy="Soy">Soy</button>
+                <button type="button" class="safe-chip drug" data-allergy="Penicillin / Antibiotics">⚠ Penicillin</button>
+                <button type="button" class="safe-chip drug" data-allergy="NSAIDs / Aspirin / Ibuprofen">⚠ NSAIDs / Aspirin</button>
+                <button type="button" class="safe-chip" data-allergy="Dust / Pollen">Dust / Pollen</button>
+              </div>
+              <input type="text" id="allergyCustomInput" class="dur-custom-input" style="margin-top:6px;" placeholder="Other allergy (e.g. Sulfa drugs, sesame, shellfish, latex)…" aria-label="Custom allergy" />
+            </div>
+
+            <div class="safety-two-col">
+              <div>
+                <span class="safety-label">Food Preference:</span>
+                <select id="dietPrefSelect" class="dur-select-compact" aria-label="Food preference">
+                  <option value="Any">Any (Veg &amp; Non-Veg)</option>
+                  <option value="Vegetarian">Vegetarian (Indian Veg)</option>
+                  <option value="Vegan">Vegan (No Dairy / Egg)</option>
+                  <option value="Jain">Jain (No Onion / Garlic / Root)</option>
+                  <option value="Eggitarian">Eggitarian</option>
+                  <option value="Diabetic-Friendly">Low-Sugar / Diabetic-Friendly</option>
+                </select>
+              </div>
+              <div>
+                <span class="safety-label">Existing Conditions (Safety Filter):</span>
+                <div class="safety-chips" id="conditionChips">
+                  <button type="button" class="safe-chip" data-cond="High BP">High BP</button>
+                  <button type="button" class="safe-chip" data-cond="Diabetes">Diabetes</button>
+                  <button type="button" class="safe-chip" data-cond="Kidney Disease">Kidney Issue</button>
+                  <button type="button" class="safe-chip" data-cond="Heart Condition">Heart Issue</button>
+                  <button type="button" class="safe-chip" data-cond="Blood Thinners">Blood Thinners</button>
+                  <button type="button" class="safe-chip" data-cond="Pregnant / Breastfeeding">Pregnant / Nursing</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Location Permission Widget -->
+          <div class="location-card" id="intakeLocationCard">
+            <div class="location-left">
+              <span class="loc-pin-icon" aria-hidden="true">📍</span>
+              <div>
+                <strong id="intakeLocationTitle">Allow Location for Nearby Indian Doctors</strong>
+                <span id="intakeLocationDesc">Optional — pick your State &amp; City (or use GPS) to locate AIIMS/Govt, private specialists &amp; 24×7 hospitals nearby.</span>
+              </div>
+            </div>
+            <div class="location-actions">
+              <button type="button" class="btn-outline btn-sm" id="btnAllowLocationIntake">Allow GPS</button>
+              <select id="intakeStateSelect" class="city-select-sm" aria-label="Select Indian State"></select>
+              <select id="intakeCitySelect" class="city-select-sm" aria-label="Select Indian City"></select>
+            </div>
+            <div class="locality-search-row">
+              <input type="text" id="intakeLocalityInput" class="dur-custom-input" placeholder="Exact area / sector / PIN code (e.g. Noida Sector 62, Dwarka Sec 12, Gomti Nagar, 201301)…" aria-label="Exact locality or sector" />
+              <button type="button" class="btn-teal-soft btn-sm" id="btnFindLocalityIntake">🔍 Find Real Places</button>
+            </div>
+          </div>
+
+          <div class="field-group" style="margin-top:16px;">
+            <label>Optional: Attach a photo of affected area / prescription / old note</label>
+            <label class="mini-dropzone" id="intakeDropzone" for="intakeFileInput">
+              <input type="file" id="intakeFileInput" multiple accept="image/*,.pdf,.txt,.csv" hidden />
+              <div class="mini-drop-icon" aria-hidden="true">📎</div>
+              <div>
+                <strong id="intakeFileText">Click to attach symptom photos or notes</strong>
+                <span>JPG, PNG, PDF, CSV accepted (optional — skip freely for mild checks)</span>
+              </div>
+            </label>
+            <div id="intakeFileList" class="file-pill-list"></div>
+          </div>
+
+          <div class="intake-cta-row">
+            <button class="btn-teal-soft btn-lg" id="btnDirectHomeCheck" type="button" title="Skip report upload and analyze from symptoms right away">
+              🏠 Quick Home Check (No Upload)
+            </button>
+            <button class="btn-primary btn-lg" id="btnToTests" type="button">
+              Continue to Next Step
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Body Region Selector -->
+        <div class="card body-map-card">
+          <div class="card-header">
+            <h2>Affected Body System</h2>
+            <span class="badge badge-slate" id="selectedRegionBadge">Auto-detect</span>
+          </div>
+          <p class="muted-text">Click a region to focus the AI diagnostic engine and 3D anatomy preview:</p>
+
+          <div class="region-grid" id="regionGrid">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="workflow-preview">
+            <div class="wf-title">Smart Severity Routing</div>
+            <ul>
+              <li><span>🏠</span> <strong>Mild (1–3/10):</strong> No report uploads needed! Get instant symptom-only guidance, 3D model, diet &amp; home care.</li>
+              <li><span>🔬</span> <strong>Moderate (4–6/10):</strong> Optional targeted tests suggested — upload if you have them or skip anytime.</li>
+              <li><span>🚨</span> <strong>High Risk (7–10/10):</strong> Priority lab/X-ray checklist + automatic <strong>nearby top doctors &amp; emergency hospitals</strong>.</li>
+              <li><span>🎙️</span> <strong>Blind / Hands-Free:</strong> One-click Autonomous Voice AI operates the entire flow aloud.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 2: RECOMMENDED TESTS & REPORT UPLOAD ==================== -->
+    <section class="view-section" id="view-step-2" aria-labelledby="testsHeading">
+      <div class="section-header-bar">
+        <div>
+          <div class="eyebrow">Step 2 — Smart Workup &amp; Optional Reports</div>
+          <h2 id="testsHeading">AI Recommended Tests &amp; Report Uploads</h2>
+          <p class="muted-text" id="testsSubheading"></p>
+        </div>
+        <div class="header-actions">
+          <button class="btn-outline" id="btnBackToIntake">← Edit Symptoms</button>
+          <button class="btn-teal-soft" id="btnLoadSamples">⚡ Load Sample Reports</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Mild Home-Check vs High-Risk Necessity Banner -->
+      <div class="necessity-banner" id="necessityBanner"></div>
+
+      <div class="ai-triage-banner" id="aiTriageBanner"></div>
+
+      <div class="upload-progress-card">
+        <div class="progress-info">
+          <div>
+            <strong id="uploadCountText">0 of 5 optional reports uploaded</strong>
+            <span class="muted-text" id="uploadHelperSub">Upload reports if available, or click "Skip &amp; Analyze from Symptoms" for an at-home check.</span>
+          </div>
+          <div class="confidence-est">
+            <span>Est. Analysis Confidence</span>
+            <strong id="estConfidence">62%</strong>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="uploadProgressFill" style="width: 18%"></div>
+        </div>
+      </div>
+
+      <div class="test-cards-grid" id="testCardsGrid">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- General Dropzone for extra reports -->
+      <div class="card extra-upload-card">
+        <div class="extra-upload-inner">
+          <div>
+            <h3>Have additional reports? (Old labs, prescriptions, ECG, CT/MRI PDF)</h3>
+            <p class="muted-text">Completely optional — drop any extra files here and the AI will cross-reference them during analysis.</p>
+          </div>
+          <label class="btn-outline" for="extraFileInput">
+            + Add Extra Report
+            <input type="file" id="extraFileInput" multiple accept="image/*,.pdf,.txt,.csv,.json" hidden />
+          </label>
+        </div>
+        <div id="extraFileList" class="file-pill-list"></div>
+      </div>
+
+      <div class="bottom-cta-bar">
+        <div class="cta-note">
+          <span class="lock-icon" aria-hidden="true">🔒</span> Privacy-first prototype: Files remain in your browser session only.
+        </div>
+        <div class="cta-btn-pair">
+          <button class="btn-outline btn-lg" id="btnSkipReportsAnalyze" type="button">
+            🏠 Skip Upload — Analyze from Symptoms
+          </button>
+          <button class="btn-primary btn-lg" id="btnRunAnalysis" type="button">
+            Analyze &amp; Build 3D Model
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 3: LIVE AI ANALYSIS ==================== -->
+    <section class="view-section" id="view-step-3" aria-live="polite">
+      <div class="analysis-stage">
+        <div class="scanner-orb" aria-hidden="true">
+          <div class="orb-ring ring-1"></div>
+          <div class="orb-ring ring-2"></div>
+          <div class="orb-ring ring-3"></div>
+          <div class="orb-core">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="eyebrow" id="analysisModeEyebrow">AI Multi-Modal Cross-Analysis</div>
+        <h2 id="analysisHeadline">Checking symptoms, labs &amp; imaging reports...</h2>
+        <p class="muted-text" id="analysisSubline">Comparing findings against clinical reference ranges and assembling your 3D anatomical pathology model.</p>
+
+        <div class="analysis-progress-wrap">
+          <div class="analysis-bar">
+            <div class="analysis-bar-fill" id="analysisBarFill"></div>
+          </div>
+          <span id="analysisPercent">0%</span>
+        </div>
+
+        <div class="analysis-log" id="analysisLog"></div>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 4: RESULTS, 3D MODEL & RECOVERY PLAN ==================== -->
+    <section class="view-section" id="view-step-4">
+      <!-- Top Diagnosis Hero -->
+      <div class="report-hero" id="reportHero"></div>
+
+      <!-- High-Risk Nearby Doctor Alert Strip (shown automatically for high-risk cases) -->
+      <div class="high-risk-alert-strip" id="highRiskAlertStrip" hidden></div>
+
+      <!-- Sticky Sub-Navigation Tabs -->
+      <div class="report-tabs" role="tablist" aria-label="Diagnostic report sections">
+        <button class="rtab active" data-tab="overview" role="tab">🧬 3D Model &amp; Diagnosis</button>
+        <button class="rtab" data-tab="reports" role="tab">🔬 Tests &amp; Findings</button>
+        <button class="rtab" data-tab="medicines" role="tab">💊 Medicines</button>
+        <button class="rtab" data-tab="doctors" role="tab">📍 Nearby Doctors</button>
+        <button class="rtab" data-tab="diet" role="tab">🥗 Diet Chart</button>
+        <button class="rtab" data-tab="precautions" role="tab">🛡️ Precautions</button>
+        <button class="rtab" data-tab="products" role="tab">🛒 Products &amp; Brands</button>
+      </div>
+
+      <!-- TAB 1: 3D MODEL & HOW IT HAPPENS -->
+      <div class="rtab-panel active" id="panel-overview" role="tabpanel">
+        <div class="studio-grid">
+          <!-- Interactive 3D Canvas -->
+          <div class="card viewer-card">
+            <div class="viewer-toolbar">
+              <div>
+                <h3 id="modelTitle">3D Anatomical Model</h3>
+                <span class="viewer-hint">Drag to rotate · Flick for spin · Pinch/Scroll to zoom · Double-click reset · Click pins</span>
+              </div>
+              <div class="viewer-toggles">
+                <button class="chip-btn relief-btn" id="btnToggleRelief" title="Simulate treatment / relief on this 3D model">💨 Show Relief</button>
+                <button class="chip-btn active" id="btnToggleXray">X-Ray Shell</button>
+                <button class="chip-btn active" id="btnToggleLabels">Hotspots</button>
+                <button class="chip-btn active" id="btnToggleAuto">Auto-Orbit</button>
+                <button class="chip-btn" id="btnResetView">Reset</button>
+              </div>
+            </div>
+
+            <div class="canvas-stage" id="canvasStage">
+              <canvas id="anatomyCanvas" aria-label="Interactive 3D anatomical model showing how the condition affects the organ or joint"></canvas>
+              <div class="stage-hud-left">
+                <div class="stage-badge" id="stageBadge">Healthy Baseline</div>
+                <div class="effect-badge" id="effectBadge">● Live Problem Animation</div>
+              </div>
+              <div class="viewer-presets" role="group" aria-label="3D camera angles">
+                <button type="button" class="preset-btn active" data-preset="front">Front</button>
+                <button type="button" class="preset-btn" data-preset="side">Side</button>
+                <button type="button" class="preset-btn" data-preset="top">Top</button>
+                <button type="button" class="preset-btn" data-preset="close">Close</button>
+              </div>
+              <div class="hotspot-tooltip" id="hotspotTooltip" hidden></div>
+              <div class="zoom-controls">
+                <button id="btnZoomIn" aria-label="Zoom in">+</button>
+                <button id="btnZoomOut" aria-label="Zoom out">−</button>
+                <button id="btnTourNext" title="Tour next highlighted part" aria-label="Next anatomical hotspot">›</button>
+              </div>
+            </div>
+            <!-- Honest Clinical Care Pathway Diagram (shown whenever no exact 3D organ mesh exists!) -->
+            <div class="honest-diagram-panel" id="honestDiagramPanel" hidden></div>
+
+            <!-- Timeline Progression Control -->
+            <div class="timeline-box">
+              <div class="timeline-top">
+                <button class="play-btn" id="btnPlayTimeline">▶ Play "How It Happens"</button>
+                <div class="timeline-stage-label" id="timelineStageLabel">Stage 1: Healthy Structure</div>
+              </div>
+              <input type="range" id="progressionSlider" min="0" max="100" value="65" class="progression-slider-styled" aria-label="Disease progression timeline" />
+              <div class="timeline-ticks">
+                <span>0% Healthy</span>
+                <span>35% Early Changes</span>
+                <span>65% Current Finding</span>
+                <span>100% Untreated Risk</span>
+              </div>
+              <p class="progression-caption" id="progressionCaption"></p>
+            </div>
+          </div>
+
+          <!-- Right Column: Pathophysiology + Differential -->
+          <div class="overview-side">
+            <div class="card">
+              <div class="card-header" style="margin-bottom:6px;">
+                <h3>How This Problem Is Happening</h3>
+                <button type="button" class="btn-ghost btn-sm" id="btnReadOverviewAloud">🔊 Read Aloud</button>
+              </div>
+              <ol class="mechanism-steps" id="mechanismSteps"></ol>
+            </div>
+
+            <div class="card">
+              <h3>Differential Diagnosis (AI Confidence)</h3>
+              <div class="diff-list" id="diffList"></div>
+            </div>
+
+            <div class="card mini-quick-card">
+              <h3>Key Clinical Snapshot</h3>
+              <div class="snapshot-grid" id="snapshotGrid"></div>
+            </div>
+
+            <div class="card" id="doctorQuestionsCard">
+              <h3>🩺 Questions to Ask Your Doctor</h3>
+              <p class="muted-text" style="margin-bottom:8px;">Show this checklist during your visit so nothing important gets missed:</p>
+              <ul class="doctor-q-list" id="doctorQuestionsList"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: REPORT FINDINGS -->
+      <div class="rtab-panel" id="panel-reports" role="tabpanel">
+        <div class="panel-intro">
+          <h2 id="reportsPanelHeading">Analyzed Blood Tests, Imaging &amp; Clinical Reports</h2>
+          <p class="muted-text" id="reportsPanelSub">Each biomarker and imaging observation is cross-checked against standard adult reference ranges.</p>
+        </div>
+        <div id="reportsBreakdownContainer"></div>
+      </div>
+
+      <!-- TAB 3: MEDICINES -->
+      <div class="rtab-panel" id="panel-medicines" role="tabpanel">
+        <div class="panel-intro">
+          <div class="section-inline-head">
+            <div>
+              <h2>Suggested Medicines &amp; Therapeutic Options</h2>
+            </div>
+            <button type="button" class="btn-ghost btn-sm" data-read-section="medicines">🔊 Read Aloud</button>
+          </div>
+          <div class="inline-alert alert-warn">
+            <strong>Prescription Safety Note:</strong> The options below are educational clinical guidelines for common management. Always confirm exact drug selection, dosage, allergies, and interactions with a licensed doctor or pharmacist before starting any medication.
+          </div>
+        </div>
+        <div class="cards-grid-2" id="medicinesGrid"></div>
+      </div>
+
+      <!-- TAB 4: NEARBY DOCTORS -->
+      <div class="rtab-panel" id="panel-doctors" role="tabpanel">
+        <div class="panel-intro">
+          <div class="section-inline-head">
+            <div>
+              <h2>Nearby Best Specialists &amp; Consultation Options</h2>
+              <p class="muted-text" id="doctorSpecialtyNote"></p>
+            </div>
+            <button type="button" class="btn-ghost btn-sm" data-read-section="doctors">🔊 Read Aloud</button>
+          </div>
+        </div>
+
+        <!-- Location Permission & Indian State/City Filter Bar -->
+        <div class="doctors-loc-bar" id="doctorsLocBar">
+          <div class="doctors-loc-info">
+            <span class="loc-pin-icon" aria-hidden="true">📍</span>
+            <div>
+              <strong id="doctorsLocTitle">Choose Your State &amp; City Across India</strong>
+              <span id="doctorsLocSub">16+ States &amp; 40+ cities supported — Govt/AIIMS, Private Specialists, 24×7 Emergency &amp; Video Consults.</span>
+            </div>
+          </div>
+          <div class="location-actions">
+            <button type="button" class="btn-primary btn-sm" id="btnAllowLocationDocs">📍 Allow GPS</button>
+            <select id="docsStateSelect" class="city-select-sm" aria-label="Select Indian State for nearby doctors"></select>
+            <select id="docsCitySelect" class="city-select-sm" aria-label="Select City for nearby doctors"></select>
+          </div>
+          <div class="locality-search-row" style="width:100%;">
+            <input type="text" id="docsLocalityInput" class="dur-custom-input" placeholder="Zoom to exact sector / colony / PIN (e.g. Noida Sector 18, Rohini Sec 16, Koramangala, Andheri West, 110075)…" aria-label="Search exact locality or sector" />
+            <button type="button" class="btn-primary btn-sm" id="btnFindLocalityDocs">🔍 Search Real Hospitals Here</button>
+          </div>
+        </div>
+
+        <!-- Interactive Radar Map + Quick Map Search Actions -->
+        <div class="map-studio-grid">
+          <div class="card radar-map-card">
+            <div class="radar-head">
+              <div>
+                <h3 id="radarMapTitle">Nearby Hospitals, Clinics &amp; Labs Map</h3>
+                <span class="muted-text" id="radarMapSub">Live map centered on your GPS coordinates or chosen city</span>
+              </div>
+              <div class="map-mode-toggle" role="group" aria-label="Switch map view">
+                <button type="button" class="chip-btn active" id="btnMapModeStreet">🗺️ Live Map</button>
+                <button type="button" class="chip-btn" id="btnMapModeRadar">📡 Radar</button>
+              </div>
+            </div>
+            <div id="liveOsmMapWrap" class="osm-map-wrap"></div>
+            <div id="radarMapWrap" class="radar-map-wrap" hidden></div>
+          </div>
+
+          <div class="card quick-maps-card">
+            <h3>Open Live Google Maps Near You</h3>
+            <p class="muted-text">One-tap directions for hospitals, diagnostic X-ray/blood labs, and 24×7 pharmacies:</p>
+            <div class="quick-maps-grid" id="quickMapsGrid"></div>
+            <div class="doctor-filter-row" id="doctorFilterRow" role="group" aria-label="Filter nearby places">
+              <button type="button" class="filter-chip active" data-dfilter="all">All (9)</button>
+              <button type="button" class="filter-chip" data-dfilter="clinic">Clinics</button>
+              <button type="button" class="filter-chip" data-dfilter="govt">Govt / Affordable</button>
+              <button type="button" class="filter-chip" data-dfilter="private">Private</button>
+              <button type="button" class="filter-chip" data-dfilter="emergency">24×7 Emergency</button>
+              <button type="button" class="filter-chip" data-dfilter="lab">Labs</button>
+              <button type="button" class="filter-chip" data-dfilter="pharmacy">Pharmacies</button>
+              <button type="button" class="filter-chip" data-dfilter="video">Video</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real-Time GPS Places Data Source Badge -->
+        <div class="live-data-banner" id="livePlacesBanner" hidden></div>
+
+        <div class="cards-grid-3" id="doctorsGrid"></div>
+      </div>
+
+      <!-- TAB 5: DIET CHART -->
+      <div class="rtab-panel" id="panel-diet" role="tabpanel">
+        <div class="panel-intro">
+          <div class="section-inline-head">
+            <div>
+              <h2>Personalized Daily Diet &amp; Recovery Nutrition Chart</h2>
+              <p class="muted-text" id="dietSummaryNote"></p>
+            </div>
+            <button type="button" class="btn-ghost btn-sm" data-read-section="diet">🔊 Read Aloud</button>
+          </div>
+        </div>
+        <div class="diet-layout">
+          <div class="card meal-plan-card">
+            <h3>Recommended Daily Meal Plan</h3>
+            <div class="meal-timeline" id="mealTimeline"></div>
+          </div>
+          <div class="diet-side">
+            <div class="card diet-list-card diet-eat">
+              <h3>✅ Foods to Prioritize</h3>
+              <ul id="foodsEatList"></ul>
+            </div>
+            <div class="card diet-list-card diet-avoid">
+              <h3>⛔ Foods to Limit or Avoid</h3>
+              <ul id="foodsAvoidList"></ul>
+            </div>
+            <div class="card hydration-card">
+              <h3>💧 Hydration &amp; Timing Target</h3>
+              <p id="hydrationNote"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: PRECAUTIONS -->
+      <div class="rtab-panel" id="panel-precautions" role="tabpanel">
+        <div class="panel-intro">
+          <div class="section-inline-head">
+            <div>
+              <h2>Daily Precautions, Lifestyle Rules &amp; Red Flags</h2>
+              <p class="muted-text">Follow these practical safeguards to protect the affected area and accelerate recovery.</p>
+            </div>
+            <button type="button" class="btn-ghost btn-sm" data-read-section="precautions">🔊 Read Aloud</button>
+          </div>
+        </div>
+        <div class="precautions-grid">
+          <div class="card precaution-do">
+            <h3>✅ Do’s — Helpful Habits</h3>
+            <ul id="precautionsDo"></ul>
+          </div>
+          <div class="card precaution-dont">
+            <h3>🚫 Don’ts — Movements &amp; Triggers to Avoid</h3>
+            <ul id="precautionsDont"></ul>
+          </div>
+        </div>
+        <div class="card red-flag-card">
+          <h3>🚨 Emergency Red-Flag Symptoms — Seek Urgent Care Immediately If You Notice:</h3>
+          <div class="red-flag-grid" id="redFlagsGrid"></div>
+        </div>
+      </div>
+
+      <!-- TAB 7: PRODUCTS & BRANDS -->
+      <div class="rtab-panel" id="panel-products" role="tabpanel">
+        <div class="panel-intro">
+          <div class="section-inline-head">
+            <div>
+              <h2>Recommended Supportive Products &amp; Top Brand Comparison</h2>
+              <p class="muted-text">Evidence-backed aids, devices, and wellness products matched to your condition — comparing reputable brands, strengths, and buying criteria.</p>
+            </div>
+            <button type="button" class="btn-ghost btn-sm" data-read-section="products">🔊 Read Aloud</button>
+          </div>
+        </div>
+        <div id="productsContainer"></div>
+      </div>
+
+      <!-- Bottom Export / Action Bar -->
+      <div class="report-footer-bar">
+        <button class="btn-outline" id="btnPrintReport">🖨️ Print / Save PDF Summary</button>
+        <div class="footer-right-actions">
+          <button class="btn-teal-soft" id="btnReuploadReports">Update / Upload Reports</button>
+          <button class="btn-primary" id="btnStartAnother">Start New Health Check</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Autonomous Voice AI Assistant Widget (for Blind / Hands-Free Users) -->
+  <button type="button" class="voice-fab" id="voiceFab" aria-label="Open Autonomous Voice AI Assistant (Alt+V)">
+    <span class="voice-fab-pulse" aria-hidden="true"></span>
+    <span class="voice-fab-icon" aria-hidden="true">🎙️</span>
+    <span class="voice-fab-text">Voice AI</span>
+  </button>
+
+  <aside class="voice-drawer" id="voiceDrawer" role="complementary" aria-label="Autonomous Voice AI Assistant Panel" hidden>
+    <div class="voice-drawer-head">
+      <div class="voice-brand">
+        <div class="voice-orb" id="voiceOrb" aria-hidden="true"></div>
+        <div>
+          <strong>MR. VAIDYA Voice AI</strong>
+          <span id="voiceStatusText">Ready — Tap Start Auto-Guide or Listen Now</span>
+        </div>
+      </div>
+      <div class="voice-head-btns">
+        <button type="button" class="voice-icon-btn lang-btn" id="btnToggleVoiceLang" title="Switch Indian English / Hindi voice">EN-IN</button>
+        <button type="button" class="voice-icon-btn" id="btnToggleContrast" title="Toggle High-Contrast Large Text Mode" aria-label="Toggle high contrast mode">Aa</button>
+        <button type="button" class="voice-icon-btn" id="btnCloseVoiceDrawer" aria-label="Close Voice AI Assistant">×</button>
+      </div>
+    </div>
+
+    <div class="voice-transcript" id="voiceTranscript" aria-live="polite">
+      <div class="vmsg ai">
+        <strong>MR. VAIDYA:</strong> Namaste! I can handle everything for you hands-free in Indian English or Hindi (toggle <em>EN-IN / HI-IN</em> above). Tap <em>"Start Full Auto-Guide"</em> or click <em>"Listen Now"</em> — or tap any quick button below anytime!
+      </div>
+    </div>
+
+    <div class="voice-meter-bar" id="voiceMeterBar" hidden>
+      <span class="vmeter-label" id="voiceMeterLabel">Mic Volume:</span>
+      <div class="vmeter-track"><div class="vmeter-fill" id="voiceMeterFill"></div></div>
+      <button type="button" class="vcmd-chip primary" id="btnVoiceDoneSend">✅ Done &amp; Analyze</button>
+    </div>
+
+    <div class="voice-quick-cmds">
+      <button type="button" class="vcmd-chip primary" id="btnVoiceAutoRun">▶ Start Auto-Guide</button>
+      <button type="button" class="vcmd-chip" id="btnVoicePerm">🔐 Allow Mic</button>
+      <button type="button" class="vcmd-chip" id="btnVoiceMicToggle">🎙️ Listen Now</button>
+      <button type="button" class="vcmd-chip" id="btnVoiceReplay">🔁 Replay</button>
+      <button type="button" class="vcmd-chip" id="btnVoiceStopSpeak">⏹ Stop</button>
+    </div>
+
+    <div class="voice-shortcuts-label">Quick voice or tap commands:</div>
+    <div class="voice-quick-cmds" id="voiceTapCmds">
+      <button type="button" class="vcmd-chip" data-vcmd="read diagnosis">Read Diagnosis</button>
+      <button type="button" class="vcmd-chip" data-vcmd="find nearby doctors">Nearby Doctors</button>
+      <button type="button" class="vcmd-chip" data-vcmd="read medicines">Medicines</button>
+      <button type="button" class="vcmd-chip" data-vcmd="read diet">Diet Chart</button>
+      <button type="button" class="vcmd-chip" data-vcmd="read precautions">Precautions</button>
+      <button type="button" class="vcmd-chip" data-vcmd="read products">Best Brands</button>
+    </div>
+
+    <form id="voiceTextForm" class="voice-input-row">
+      <input type="text" id="voiceTextInput" placeholder="Speak or type a command (e.g. 'mild knee pain')..." aria-label="Voice AI command input" />
+      <button type="submit" class="btn-primary btn-sm">Send</button>
+    </form>
+  </aside>
+
+  <!-- Appointment Booking Modal -->
+  <div class="modal-backdrop" id="bookingModal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+      <button class="modal-close" id="closeBookingModal" aria-label="Close modal">×</button>
+      <div class="eyebrow">Demo Appointment Request</div>
+      <h3 id="bookingTitle">Book Consultation</h3>
+      <p class="muted-text" id="bookingDoctorMeta"></p>
+      <form id="bookingForm" class="booking-form">
+        <div class="field-group">
+          <label for="bookMode">Consultation Type</label>
+          <select id="bookMode">
+            <option>Video Telehealth (Attach AI 3D Summary)</option>
+            <option>In-Clinic Visit</option>
+          </select>
+        </div>
+        <div class="form-row-2">
+          <div class="field-group">
+            <label for="bookDate">Preferred Date</label>
+            <input type="date" id="bookDate" required />
+          </div>
+          <div class="field-group">
+            <label for="bookSlot">Time Slot</label>
+            <select id="bookSlot">
+              <option>09:30 AM</option>
+              <option>11:00 AM</option>
+              <option>02:30 PM</option>
+              <option>05:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <label class="checkbox-row">
+          <input type="checkbox" checked />
+          <span>Share symptom summary &amp; 3D pathology snapshot with doctor before visit</span>
+        </label>
+        <button type="submit" class="btn-primary btn-full">Confirm Demo Booking</button>
+      </form>
+      <div id="bookingConfirmation" class="booking-confirm" hidden></div>
+    </div>
+  </div>
+
+  <!-- Live Gemini AI Key Setup Modal -->
+  <div class="modal-backdrop" id="aiKeyModal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="aiKeyTitle">
+      <button class="modal-close" id="closeAiKeyModal" aria-label="Close modal">×</button>
+      <div class="eyebrow">Unlimited Real AI Mode</div>
+      <h3 id="aiKeyTitle">Connect Free Gemini AI Key</h3>
+      <p class="muted-text">Offline mode matches common diseases locally, but connecting a <strong>free Google AI Studio Gemini key</strong> lets MR. VAIDYA accurately analyze <strong>ANY disease, symptom, negation, or voice question on Earth</strong> — saved strictly inside your browser only.</p>
+      <form id="aiKeyForm" class="booking-form" style="margin-top:12px;">
+        <div class="field-group">
+          <label for="geminiKeyInput">Gemini API Key (from <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:#0d9488;">aistudio.google.com/apikey</a>)</label>
+          <input type="password" id="geminiKeyInput" placeholder="AQ... or AIzaSy..." autocomplete="off" />
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="submit" class="btn-primary" style="flex:1;">Save &amp; Enable Live AI</button>
+          <button type="button" class="btn-outline" id="btnClearAiKey">Clear</button>
+        </div>
+      </form>
+      <div id="aiKeyStatus" class="ai-finding-note" style="margin-top:12px;"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js?v=13"></script>
+  <script src="js/worldDiseases.js?v=13"></script>
+  <script src="js/symptomsQuestions.js?v=13"></script>
+  <script src="js/universalEngine.js?v=13"></script>
+  <script src="js/liveAI.js?v=14"></script>
+  <script src="js/indiaLocations.js?v=13"></script>
+  <script src="js/livePlaces.js?v=13"></script>
+  <script src="js/anatomy3d.js?v=13"></script>
+  <script src="js/analyzer.js?v=13"></script>
+  <script src="js/voiceAssistant.js?v=13"></script>
+  <script src="js/app.js?v=14"></script>
+</body>
+</html>
