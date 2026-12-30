@@ -1,0 +1,24 @@
+{
+  "name": "MR. VAIDYA — Healthcare Pre-Report",
+  "short_name": "MR. VAIDYA",
+  "description": "Get instant pre-report and problem before going to doctor. Interactive 3D anatomy, Voice AI & hyper-local Indian maps.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0d9488",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='48' fill='%230d9488'/%3E%3Cpath d='M96 44v104M44 96h104' stroke='%23ffffff' stroke-width='22' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='128' fill='%230d9488'/%3E%3Cpath d='M256 112v288M112 256h288' stroke='%23ffffff' stroke-width='56' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
